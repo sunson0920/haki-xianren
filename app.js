@@ -1,7 +1,7 @@
 /* ===== CONFIG: edit only this block to switch chain / set the CA ===== */
 const CONFIG = {
   chain: "bsc",                 // "bsc" | "eth" | "base" | "sol"
-  ca: "0xcomingsoon",           // paste the real contract address here
+  ca: "0xbc399ec966a19195146648352b2c842f683434b5",           // paste the real contract address here
   supply: "1B",
   tax: "0%",
   // optional overrides (leave "" to auto-build from the chain preset)
