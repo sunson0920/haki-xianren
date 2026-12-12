@@ -2,8 +2,8 @@
 const CONFIG = {
   chain: "bsc",                 // "bsc" | "eth" | "base" | "sol"
   ca: "0xcomingsoon",           // paste the real contract address here
-  supply: "TBA",
-  tax: "TBA",
+  supply: "1B",
+  tax: "0%",
   // optional overrides (leave "" to auto-build from the chain preset)
   buyLink: "", chartLink: "", explorerLink: ""
 };
@@ -52,21 +52,17 @@ const CHAINS = {
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
   // snow
-  const cv=document.getElementById("snow"), ctx=cv.getContext("2d"); let W,H,flakes=[],snowOn=true;
+  const cv=document.getElementById("snow"), ctx=cv.getContext("2d"); let W,H,flakes=[];
   function rs(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
   rs(); addEventListener("resize",rs);
   const N = innerWidth<700?55:110;
   for(let i=0;i<N;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.6,s:Math.random()*.8+.3,d:Math.random()*Math.PI*2,g:Math.random()<.25});
   (function loop(){
     ctx.clearRect(0,0,W,H);
-    if(snowOn){ for(const f of flakes){ f.y+=f.s; f.d+=.01; f.x+=Math.sin(f.d)*.4; if(f.y>H){f.y=-5;f.x=Math.random()*W;}
-      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fillStyle=f.g?"rgba(252,213,53,.85)":"rgba(255,255,255,.8)"; ctx.fill(); } }
+    for(const f of flakes){ f.y+=f.s; f.d+=.01; f.x+=Math.sin(f.d)*.4; if(f.y>H){f.y=-5;f.x=Math.random()*W;}
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fillStyle=f.g?"rgba(252,213,53,.85)":"rgba(255,255,255,.8)"; ctx.fill(); }
     requestAnimationFrame(loop);
   })();
-  const tg=document.getElementById("snowToggle");
-  function toggleSnow(){ snowOn=!snowOn; tg.classList.toggle("on",snowOn); tg.setAttribute("aria-checked",snowOn); say(snowOn?"❄ Snow falls on Mount Wutai":"☀ The sun comes out"); }
-  tg.addEventListener("click",toggleSnow); tg.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleSnow();} });
-
   // fortunes
   const F=[
     ["上上签","猫仙护体，财运亨通","The Cat Immortal shields you. Fortune flows your way."],
@@ -80,35 +76,16 @@ const CHAINS = {
     ["上上签","仙猫点头，梦想成真","The immortal cat nods. Your dream comes true."],
     ["中签","今日宜撸猫，忌FUD","Today: pet cats. Avoid: FUD."]
   ];
-  const fortune=document.getElementById("fortune"), qian=document.getElementById("qian");
-  function draw(){
-    qian.classList.remove("shake"); void qian.offsetWidth; qian.classList.add("shake");
-    setTimeout(()=>{ const f=F[Math.floor(Math.random()*F.length)];
-      fortune.innerHTML='<span class="lv">'+f[0]+'</span><div class="zh">'+f[1]+'</div><div>'+f[2]+'</div>';
-      fortune.classList.remove("on"); void fortune.offsetWidth; fortune.classList.add("on"); },550);
-  }
-  document.getElementById("qianBtn").addEventListener("click",draw);
-  qian.addEventListener("click",draw); qian.addEventListener("keydown",e=>{ if(e.key==="Enter")draw(); });
   document.getElementById("heroCat").addEventListener("click",()=>{ const f=F[Math.floor(Math.random()*F.length)]; say("🙏 "+f[1]+" · "+f[2]); });
 
-  // pet counter
-  const pet=document.getElementById("pet"), frost=document.getElementById("frost"), melt=document.getElementById("melt"), petsEl=document.getElementById("pets"), mt=document.getElementById("meltTxt");
-  let pets=+(localStorage.getItem("haji_pets")||0);
-  function upd(){ const p=Math.min(pets/30,1); frost.style.opacity=(1-p).toFixed(2); melt.style.width=(p*100)+"%"; petsEl.textContent=pets; mt.textContent=p>=1?"fully melted! 仙人暖了 🧡":"frost "+Math.round((1-p)*100)+"%"; if(p>=1) frost.textContent=""; }
-  upd();
-  pet.addEventListener("pointerdown",e=>{ pets++; localStorage.setItem("haji_pets",pets); upd();
-    const h=document.createElement("div"); h.className="heart"; h.textContent=["🧡","🐾","✨","❤️"][pets%4]; h.style.left=e.clientX-12+"px"; h.style.top=e.clientY-20+"px"; document.body.appendChild(h); setTimeout(()=>h.remove(),1000);
-    if(pets===30) say("🔥 You melted the frost! 仙人暖了");
-  });
-
-  // gallery: drag + lightbox
-  const hand=document.getElementById("hand"); let dn=false,sx=0,sl=0,moved=false;
-  hand.addEventListener("mousedown",e=>{dn=true;moved=false;sx=e.pageX;sl=hand.scrollLeft;hand.style.scrollSnapType="none";});
-  addEventListener("mouseup",()=>{ if(dn){dn=false;hand.style.scrollSnapType="";} });
-  hand.addEventListener("mousemove",e=>{ if(!dn)return; const dx=e.pageX-sx; if(Math.abs(dx)>4)moved=true; hand.scrollLeft=sl-dx; });
+  // gallery: lightbox
   const lb=document.getElementById("lb");
-  hand.querySelectorAll("img").forEach(im=>im.addEventListener("click",()=>{ if(moved)return; lb.querySelector("img").src=im.src; lb.querySelector("img").alt=im.alt; lb.classList.add("on"); }));
-  lb.addEventListener("click",()=>lb.classList.remove("on"));
+  function closeLb(){ lb.classList.remove("on"); }
+  document.querySelectorAll(".bento .t img").forEach(im=>{ im.tabIndex=0; im.setAttribute("role","button");
+    const open=()=>{ const cap=im.parentElement.querySelector("figcaption"); lb.querySelector("img").src=im.src; lb.querySelector("img").alt=im.alt; lb.querySelector("figcaption").innerHTML=cap?cap.innerHTML:""; lb.classList.add("on"); };
+    im.addEventListener("click",open); im.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();open();} }); });
+  lb.addEventListener("click",closeLb);
+  addEventListener("keydown",e=>{ if(e.key==="Escape") closeLb(); });
 
   // Douyin embed (lazy): official open.douyin.com player over a poster fallback
   const dy=document.getElementById("dyScreen");

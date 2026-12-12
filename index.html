@@ -34,7 +34,7 @@
 <nav class="nav" id="nav">
   <a class="seal" href="#top" aria-label="Home"><img src="logo.webp" alt="" width="34" height="34"></a>
   <div class="links">
-    <a href="#legend">传说 Legend</a><a href="#relics">仙迹 Relics</a><a href="#seen">见证 Seen</a><a href="#shrine">求签 Shrine</a><a href="#tokenomics">Tokenomics</a><a href="#buy">How to buy</a>
+    <a href="#legend">传说 Legend</a><a href="#relics">仙迹 Relics</a><a href="#seen">见证 Seen</a><a href="#tokenomics">Tokenomics</a><a href="#buy">How to buy</a>
   </div>
   <a class="buy" data-link="buy" href="#" target="_blank" rel="noopener">Buy 哈基仙人</a>
 </nav>
@@ -108,15 +108,15 @@
 <section class="gal" id="relics">
   <div class="chap">第二卷 · CHAPTER II</div>
   <h2 class="cn gold-text">仙迹</h2>
-  <p class="en">RELICS OF THE IMMORTAL · A HANDSCROLL</p>
-  <div class="hand reveal" id="hand">
-    <figure><img src="steps.webp" alt="Cat on snowy temple steps at sunrise" loading="lazy" width="1200" height="675"><figcaption><b>北台晨光</b><span>Dawn on the North Terrace</span></figcaption></figure>
-    <figure><img src="lotus.webp" alt="Cat meditating on a golden lotus" loading="lazy" width="864" height="1152"><figcaption><b>莲台入定</b><span>Meditation on the golden lotus</span></figcaption></figure>
-    <figure><img src="flags.webp" alt="Cat walking among prayer flags" loading="lazy" width="1024" height="1024"><figcaption><b>经幡随风</b><span>Through the prayer flags</span></figcaption></figure>
-    <figure><img src="bell.webp" alt="Cat beside a bronze temple bell" loading="lazy" width="864" height="1152"><figcaption><b>古钟守护</b><span>Guardian of the temple bell</span></figcaption></figure>
-    <figure><img src="cloud.webp" alt="Cat floating on a golden cloud above Mount Wutai" loading="lazy" width="1200" height="675"><figcaption><b>腾云五台</b><span>Riding clouds over five terraces</span></figcaption></figure>
+  <p class="en">RELICS OF THE IMMORTAL</p>
+  <div class="bento">
+    <figure class="t t-steps reveal"><img src="steps.webp" alt="Cat on snowy temple steps at sunrise" loading="lazy" width="1200" height="675"><figcaption><b>北台晨光</b><span>Dawn on the North Terrace</span></figcaption></figure>
+    <figure class="t t-lotus reveal"><img src="lotus.webp" alt="Cat meditating on a golden lotus" loading="lazy" width="864" height="1152"><figcaption><b>莲台入定</b><span>Meditation on the golden lotus</span></figcaption></figure>
+    <figure class="t t-bell reveal"><img src="bell.webp" alt="Cat beside a bronze temple bell" loading="lazy" width="864" height="1152"><figcaption><b>古钟守护</b><span>Guardian of the temple bell</span></figcaption></figure>
+    <figure class="t t-flags reveal"><img src="flags.webp" alt="Cat walking among prayer flags" loading="lazy" width="1024" height="1024"><figcaption><b>经幡随风</b><span>Through the prayer flags</span></figcaption></figure>
+    <figure class="t t-cloud reveal"><img src="cloud.webp" alt="Cat floating on a golden cloud above Mount Wutai" loading="lazy" width="1200" height="675"><figcaption><b>腾云五台</b><span>Riding clouds over five terraces</span></figcaption></figure>
+    <div class="t t-seal reveal" aria-hidden="true"><div class="stamp cn">仙<br>迹</div><div class="sealcn cn">五台山 · 猫仙人</div><div class="sealpaws">🐾 ❄ 🐾</div></div>
   </div>
-  <p class="hint">← drag / swipe the scroll →</p>
 </section>
 
 <section class="seen" id="seen">
@@ -151,40 +151,16 @@
   </div>
 </section>
 
-<section class="shrine" id="shrine">
-  <div class="wrap">
-    <div class="chap">第四卷 · CHAPTER IV</div>
-    <h2 class="cn gold-text">求签</h2>
-    <p class="en">VISIT THE SHRINE OF THE CAT IMMORTAL</p>
-    <div class="altar">
-      <div class="box reveal">
-        <h3 class="cn">仙猫赐福</h3><p class="en">SHAKE FOR A BLESSING</p>
-        <div class="qian" id="qian" role="button" tabindex="0" aria-label="Shake the fortune sticks"><div class="stick"></div><div class="stick"></div><div class="stick"></div><div class="tube">签</div></div>
-        <button class="btn g" id="qianBtn" type="button">🙏 Draw a fortune</button>
-        <div class="fortune" id="fortune"></div>
-      </div>
-      <div class="box reveal">
-        <h3 class="cn">暖一暖仙人</h3><p class="en">PET THE CAT · MELT THE FROST</p>
-        <div class="petcat" id="pet"><img src="frost.webp" alt="Frosty cat to pet" loading="lazy"><div class="frost" id="frost">❄ tap to pet ❄</div></div>
-        <div class="meter"><div id="melt"></div></div>
-        <div class="pets" id="pets">0</div>
-        <p style="color:#d8c690;font-size:13px">pets given · <span id="meltTxt">frost 100%</span></p>
-        <div style="margin-top:14px"><span class="toggle on" id="snowToggle" role="switch" aria-checked="true" tabindex="0"><span class="sw"></span>Snow 雪</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="tokenomics">
   <div class="wrap">
-    <div class="chap">第五卷 · CHAPTER V</div>
+    <div class="chap">第四卷 · CHAPTER IV</div>
     <h2 class="cn gold-text">仙印</h2>
     <p class="en">TOKENOMICS · THE IMMORTAL SEALS</p>
     <div class="seals">
       <div class="seal reveal" style="--t:-4deg"><div class="k">名号</div><div class="v">哈基仙人</div><div class="e">TICKER</div></div>
       <div class="seal reveal" style="--t:3deg"><div class="k">山门</div><div class="v" data-text="chainName">BSC</div><div class="e">CHAIN</div></div>
-      <div class="seal reveal" style="--t:-2deg"><div class="k">总量</div><div class="v" data-text="supply">TBA</div><div class="e">SUPPLY</div></div>
-      <div class="seal reveal" style="--t:4deg"><div class="k">税</div><div class="v" data-text="tax">TBA</div><div class="e">TAX</div></div>
+      <div class="seal reveal" style="--t:-2deg"><div class="k">总量</div><div class="v" data-text="supply">1B</div><div class="vs">1,000,000,000</div><div class="e">TOTAL SUPPLY</div></div>
+      <div class="seal reveal" style="--t:4deg"><div class="k">税</div><div class="v" data-text="tax">0%</div><div class="vs">Buy 0% · Sell 0%</div><div class="e">TAX</div></div>
     </div>
     <p class="tnote">Community-driven meme coin. No team promises, just a cat on a mountain.</p>
   </div>
@@ -192,7 +168,7 @@
 
 <section class="buy" id="buy">
   <div class="wrap">
-    <div class="chap">第六卷 · CHAPTER VI</div>
+    <div class="chap">第五卷 · CHAPTER V</div>
     <h2 class="cn gold-text">上山</h2>
     <p class="en">HOW TO BUY · CLIMB THE MOUNTAIN</p>
     <div class="steps">
@@ -217,7 +193,7 @@
   <p>哈基仙人 is a community meme coin inspired by the viral frost-covered cat of Mount Wutai. It has no affiliation with any temple, monastery, the cat's caretakers or the creators of the posts shown. No intrinsic value or expectation of returns. Crypto is risky, so only use what you can afford to lose. 🐾 Please be kind to real cats.</p>
 </footer>
 
-<div class="lb" id="lb"><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lbx" type="button" aria-label="Close">✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
 <div class="toast" id="toast">Copied!</div>
 <script src="app.js" defer></script>
 </body>
